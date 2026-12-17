@@ -65,7 +65,6 @@ export function clampStat(val) {
 }
 
 export function getSuspicionTier(suspicion) {
-  if (suspicion >= 100) return { tier: 'exposed', label: 'EXPOSED (100)', color: '#BC5847' };
   if (suspicion >= 60) return { tier: 'warning', label: 'WARNING', color: '#BC5847' };
   if (suspicion >= 30) return { tier: 'suspicious', label: 'SUSPICIOUS', color: '#D6A94F' };
   return { tier: 'safe', label: 'SAFE', color: '#74886A' };
@@ -141,8 +140,10 @@ export function settleDressingRoom(currentState, { playerName, outfit }) {
     next.inventory = Array.from(inv);
   }
 
-  if (next.stats.suspicion >= 100) {
-    next.ending.identityExposed = true;
+  // v0.4: only graduation decides exposure. Repair early flags in old saves.
+  next.stats.suspicion = clampStat(next.stats.suspicion);
+  if (!next.ending.graduated && !next.progress.completedChapters.includes(4)) {
+    next.ending.identityExposed = false;
   }
 
   return {

@@ -6,3 +6,5 @@ All Member 02 visual assets in `game/assets/images/` are original/adapted projec
 - **Paper-Doll Clothing, Accessories & Student Essentials** (`outfit_*.png`, `acc_*.png`, `item_*.png`, `prop_*.png`): Custom procedural matte cardstock vector-raster overlays aligned to `nailong_base.png`.
 - **Chapter 01 Pop-Up Book Props & Concept** (`ch01_*.png`): Custom folded cardstock assets using the project's HKU-inspired palette.
 - **Fonts**: Loaded from Google Fonts (`Fraunces`, `Lora`, `Nunito Sans`, `Space Mono`) per `00_READ_FIRST.md`.
+
+Member 03 · prologue-*.png — OpenAI ImageGen, generated for this project from the supplied team references. Character and Chapter 01 layers supplied by Member 02.

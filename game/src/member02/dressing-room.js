@@ -290,14 +290,6 @@ export function mountDressingRoom(container, options = {}) {
         adapter.setState(result.state);
       }
 
-      if (result.state.ending.identityExposed) {
-        if (typeof options.onIdentityExposed === 'function') {
-          options.onIdentityExposed(result.state);
-          return;
-        }
-        adapter.onIdentityExposed?.(result.state);
-      }
-
       activeSubView?.destroy?.();
       activeSubView = renderStudentIDCard(container, {
         state: result.state,

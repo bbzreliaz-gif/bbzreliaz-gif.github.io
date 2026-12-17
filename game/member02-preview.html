@@ -173,6 +173,17 @@
     <pre id="state-debug"></pre>
   </section>
 
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('app-mount').innerHTML =
+        '<div style="max-width:720px;margin:28px auto;padding:20px 24px;border-radius:14px;background:#F0E2C5;color:#3E3932;border:2px solid #D6A94F;font-family:Nunito Sans,system-ui,sans-serif;">' +
+        '<h2 style="margin:0 0 8px;color:#963F35;">需要通过本地 HTTP 服务打开（不能直接双击 file://）</h2>' +
+        '<p style="margin:0 0 10px;line-height:1.55;">浏览器安全策略会拦截 <code>file://</code> 本地文件中的 ES Module 加载，导致内容区空白。请通过 Live Server 或本地 HTTP 服务访问。</p>' +
+        '<pre style="margin:8px 0 0;padding:10px 12px;border-radius:8px;background:#233C4C;color:#F0E2C5;overflow-x:auto;">python3 -m http.server 4173 --directory game</pre>' +
+        '</div>';
+    }
+  </script>
+
   <script type="module">
     import {
       EXPRESSIONS,
@@ -234,13 +245,13 @@
             <p class="nl-eyebrow">CHAPTER 01 EXTERIOR HOTSPOT TEST (FOR MEMBER 01 POP-UP BOOK)</p>
             <div class="concept-stage">
               <img class="bg" src="./assets/images/ch01_campus_entrance_concept.png" alt="Chapter 01 Pop-Up Concept" />
-              <button class="hotspot-btn" data-hotspot="ch01_clothing_rack" style="left:53%;top:28%;width:20%;height:29%;">
+              <button class="hotspot-btn" data-hotspot="ch01_clothing_rack" style="left:53%;top:28%;width:20%;height:30%;">
                 <span>Click Clothing Rack → Dressing Room</span>
               </button>
-              <button class="hotspot-btn" data-hotspot="ch01_mirror" style="left:75%;top:31%;width:12%;height:28%;">
+              <button class="hotspot-btn" data-hotspot="ch01_mirror" style="left:73%;top:31%;width:14%;height:28%;">
                 <span>Click Mirror</span>
               </button>
-              <button class="hotspot-btn" data-hotspot="ch01_backpack" style="left:54%;top:61%;width:8%;height:13%;">
+              <button class="hotspot-btn" data-hotspot="ch01_backpack" style="left:53.5%;top:61%;width:8.5%;height:13%;">
                 <span>Backpack</span>
               </button>
             </div>
