@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Don't Fall Asleep! · Main Library</title>
+  <link rel="stylesheet" href="styles/member04.css">
+  <style>
+    body { margin: 0; background: #f6edda; }
+  </style>
+</head>
+<body>
+  <main aria-label="Main Library"></main>
+  <script src="src/member04/scene.js"></script>
+  <script src="src/member04/library.js"></script>
+  <script>
+    const snapshot = {
+      stats: { energy: 70, suspicion: 10, academic: 20 },
+      outfit: { clothing: "hoodie", accessory: null, essential: null }
+    };
+    const preview = Library(document.querySelector("main"), snapshot, {
+      complete(result) {
+        // The local preview ends here. The shared game will handle the next chapter.
+        console.info("Library result", result);
+      },
+      retry() { preview.start(); },
+      newPreview() { preview.reset(); }
+    });
+    openLibraryPreview(preview);
+  </script>
+</body>
+</html>
