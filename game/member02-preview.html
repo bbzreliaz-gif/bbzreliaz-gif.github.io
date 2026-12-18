@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member 02 Preview · Nai Long & Dressing Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/member02.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #2D4A5C 0%, #233C4C 55%, #182A35 100%);
+      color: #F0E2C5;
+      font-family: var(--font-ui);
+    }
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(25, 44, 56, 0.85);
+      border-bottom: 1.5px solid rgba(240, 226, 197, 0.18);
+    }
+    .preview-bar-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #D6A94F;
+    }
+    .preview-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preview-pill {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(240, 226, 197, 0.35);
+      background: transparent;
+      color: #F0E2C5;
+    }
+    .preview-pill.is-active {
+      border-color: #D6A94F;
+      background: #963F35;
+    }
+    .scene-wrap {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 20px 30px;
+    }
+    .concept-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(240, 226, 197, 0.25);
+      box-shadow: 0 18px 40px rgba(10, 20, 28, 0.45);
+    }
+    .concept-stage img.bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hotspot-btn {
+      position: absolute;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 2.5px solid #D6A94F;
+      background: rgba(214, 169, 79, 0.14);
+      color: #F0E2C5;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      box-shadow: 0 0 14px rgba(214, 169, 79, 0.45);
+      transition: transform 140ms ease, background 160ms ease;
+    }
+    .hotspot-btn:hover {
+      transform: scale(1.04);
+      background: rgba(214, 169, 79, 0.28);
+    }
+    .hotspot-btn span {
+      background: #233C4C;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #D6A94F;
+      white-space: nowrap;
+    }
+    .dialogue-toast {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #F0E2C5;
+      color: #3E3932;
+      border: 2px solid #D6A94F;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      align-items: center;
+      font-family: var(--font-story);
+    }
+    .dialogue-portrait {
+      width: 76px;
+      height: 76px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
+    }
+    .gallery-card {
+      background: #F0E2C5;
+      color: #3E3932;
+      border: 2px solid #C4B394;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .gallery-stage {
+      height: 175px;
+      background: #233C4C;
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    .gallery-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-log {
+      max-width: 1120px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+    }
+    .status-log pre {
+      background: rgba(25, 44, 56, 0.9);
+      border: 1px solid rgba(240, 226, 197, 0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow-x: auto;
+      color: #F0E2C5;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="preview-bar-title">MEMBER 02 · STANDALONE MODULE PREVIEW (WITH PLACEHOLDER STATE ADAPTER)</div>
+    <div class="preview-bar-actions">
+      <button class="preview-pill is-active" data-mode="dressing">Dressing Room</button>
+      <button class="preview-pill" data-mode="hotspots">Ch.01 Book Hotspots</button>
+      <button class="preview-pill" data-mode="gallery">Shared Character & Grad Pack</button>
+      <button class="preview-pill" data-action="retry">Retry Ch.01 Snapshot</button>
+      <button class="preview-pill" data-action="reset">Reset All State</button>
+    </div>
+  </div>
+
+  <main id="app-mount"></main>
+  <section class="status-log">
+    <div class="preview-bar-title" style="margin-bottom:6px">LIVE SHARED STATE SNAPSHOT (00_READ_FIRST.md SCHEMA)</div>
+    <pre id="state-debug"></pre>
+  </section>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('app-mount').innerHTML =
+        '<div style="max-width:720px;margin:28px auto;padding:20px 24px;border-radius:14px;background:#F0E2C5;color:#3E3932;border:2px solid #D6A94F;font-family:Nunito Sans,system-ui,sans-serif;">' +
+        '<h2 style="margin:0 0 8px;color:#963F35;">需要通过本地 HTTP 服务打开（不能直接双击 file://）</h2>' +
+        '<p style="margin:0 0 10px;line-height:1.55;">浏览器安全策略会拦截 <code>file://</code> 本地文件中的 ES Module 加载，导致内容区空白。请通过 Live Server 或本地 HTTP 服务访问。</p>' +
+        '<pre style="margin:8px 0 0;padding:10px 12px;border-radius:8px;background:#233C4C;color:#F0E2C5;overflow-x:auto;">python3 -m http.server 4173 --directory game</pre>' +
+        '</div>';
+    }
+  </script>
+
+  <script type="module">
+    import {
+      EXPRESSIONS,
+      createCharacterView,
+      createPlaceholderAdapter,
+      handleCh01Hotspot,
+      mountDressingRoom
+    } from './src/member02/index.js';
+
+    const adapter = createPlaceholderAdapter();
+    const mount = document.getElementById('app-mount');
+    const debugEl = document.getElementById('state-debug');
+    let activeMode = 'dressing';
+    let currentCleanup = null;
+
+    function refreshDebug(extraNote) {
+      const state = adapter.getState();
+      debugEl.textContent = (extraNote ? `// ${extraNote}\n` : '') + JSON.stringify(state, null, 2);
+    }
+
+    function setActiveTabButton(mode) {
+      document.querySelectorAll('[data-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.mode === mode);
+      });
+    }
+
+    function renderMode(mode) {
+      activeMode = mode;
+      setActiveTabButton(mode);
+      currentCleanup?.();
+      currentCleanup = null;
+
+      if (mode === 'dressing') {
+        const ctrl = mountDressingRoom(mount, {
+          adapter,
+          assetBasePath: './assets/images',
+          onBackToBook: () => renderMode('hotspots'),
+          onCommitState: (nextState, result) => {
+            adapter.setState(nextState);
+            refreshDebug(
+              result.alreadySettled
+                ? 'Re-entry detected: cosmetic update only (no duplicate stats/stamps)'
+                : 'Chapter 01 settled once! Library (Ch.02) unlocked.'
+            );
+          },
+          onComplete: (finalState) => {
+            refreshDebug(`Open Map requested! Unlocked chapters: [${finalState.progress.unlockedChapters.join(', ')}]`);
+            alert(`Ready for University!\n\nMap integration hook fired.\nUnlocked chapters: ${finalState.progress.unlockedChapters.join(', ')}\nCampus stamps: ${finalState.progress.campusStamps.join(', ')}`);
+          }
+        });
+        currentCleanup = () => ctrl.destroy();
+        refreshDebug('Dressing Room active');
+        return;
+      }
+
+      if (mode === 'hotspots') {
+        mount.innerHTML = `
+          <div class="scene-wrap">
+            <p class="nl-eyebrow">CHAPTER 01 EXTERIOR HOTSPOT TEST (FOR MEMBER 01 POP-UP BOOK)</p>
+            <div class="concept-stage">
+              <img class="bg" src="./assets/images/ch01_campus_entrance_concept.png" alt="Chapter 01 Pop-Up Concept" />
+              <button class="hotspot-btn" data-hotspot="ch01_clothing_rack" style="left:53%;top:28%;width:20%;height:30%;">
+                <span>Click Clothing Rack → Dressing Room</span>
+              </button>
+              <button class="hotspot-btn" data-hotspot="ch01_mirror" style="left:73%;top:31%;width:14%;height:28%;">
+                <span>Click Mirror</span>
+              </button>
+              <button class="hotspot-btn" data-hotspot="ch01_backpack" style="left:53.5%;top:61%;width:8.5%;height:13%;">
+                <span>Backpack</span>
+              </button>
+            </div>
+            <div id="hotspot-dialogue"></div>
+          </div>
+        `;
+
+        const dlgHost = document.getElementById('hotspot-dialogue');
+        mount.querySelectorAll('[data-hotspot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            handleCh01Hotspot(btn.dataset.hotspot, adapter.getState(), {
+              onOpenDressingRoom: () => renderMode('dressing'),
+              onDialogue: ({ speaker, expression, text }) => {
+                dlgHost.innerHTML = `
+                  <div class="dialogue-toast">
+                    <div class="dialogue-portrait"></div>
+                    <div>
+                      <strong style="font-family:var(--font-mono);font-size:12px;color:#963F35;">${speaker}</strong>
+                      <p style="margin:4px 0 0;font-size:17px;">${text}</p>
+                    </div>
+                  </div>
+                `;
+                createCharacterView(dlgHost.querySelector('.dialogue-portrait'), {
+                  expression,
+                  outfit: adapter.getState().outfit,
+                  assetBasePath: './assets/images',
+                  showShadow: false
+                });
+              }
+            });
+          });
+        });
+        refreshDebug('Chapter 01 exterior hotspots active');
+        return;
+      }
+
+      if (mode === 'gallery') {
+        mount.innerHTML = `
+          <div class="scene-wrap">
+            <p class="nl-eyebrow">TEAM SHARED CHARACTER ASSETS · 9 EXPRESSIONS + GRADUATION PACK (FOR MEMBER 04 & 06)</p>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+        `;
+        const grid = document.getElementById('gallery-grid');
+        const views = [];
+        for (const exp of EXPRESSIONS) {
+          const card = document.createElement('div');
+          card.className = 'gallery-card';
+          card.innerHTML = `<div class="gallery-stage"></div><div class="gallery-label">${exp.id} (${exp.label})</div>`;
+          grid.appendChild(card);
+          views.push(createCharacterView(card.querySelector('.gallery-stage'), {
+            expression: exp.id,
+            outfit: adapter.getState().outfit,
+            assetBasePath: './assets/images'
+          }));
+        }
+        // Plus Graduation Gown & Mortarboard preview for Member 06
+        const gradCard = document.createElement('div');
+        gradCard.className = 'gallery-card';
+        gradCard.innerHTML = `<div class="gallery-stage"></div><div class="gallery-label">Member 06 Grad Pack</div>`;
+        grid.appendChild(gradCard);
+        views.push(createCharacterView(gradCard.querySelector('.gallery-stage'), {
+          expression: 'proud',
+          outfit: { clothing: 'grad_gown', accessory: 'mortarboard', essential: 'textbook' },
+          assetBasePath: './assets/images'
+        }));
+
+        currentCleanup = () => views.forEach((v) => v.destroy());
+        refreshDebug('Shared Character & Expression Gallery');
+      }
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => renderMode(btn.dataset.mode));
+    });
+    document.querySelector('[data-action="retry"]').addEventListener('click', () => {
+      adapter.retryChapter();
+      renderMode(activeMode);
+      refreshDebug('Restored Chapter 01 start snapshot');
+    });
+    document.querySelector('[data-action="reset"]').addEventListener('click', () => {
+      adapter.resetAll();
+      renderMode(activeMode);
+      refreshDebug('Full state reset to initial 00_READ_FIRST.md defaults');
+    });
+
+    renderMode('dressing');
+  </script>
+</body>
+</html>
