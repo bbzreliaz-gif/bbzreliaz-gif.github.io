@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Graduated Somehow · One Day at HKU</title>
+<link rel="stylesheet" href="styles/member02.css">
+<link rel="stylesheet" href="styles/graduation.css">
+<link rel="stylesheet" href="styles/campus-map.css">
+</head>
+<body class="g6-preview">
+<header class="g6-top">
+ <div class="g6-brand"><i aria-hidden="true">✦</i>One Day at HKU</div>
+ <nav aria-label="Preview settings">
+ <label class="g6-select"><span>Preview</span><select aria-label="Preview scenario" id="case">
+ <option>Academic · 35</option><option>CEO · 75</option><option>Coffee · 62</option><option>Safe · 99</option><option>Check · 100</option><option>Library · 100</option></select></label>
+ <button id="open-map" aria-label="Open campus map"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg> Map</button>
+ <button id="motion" aria-pressed="true">Motion on</button>
+ <button id="reset" title="Reset view" aria-label="Reset view">↺ <span>Reset view</span></button>
+ <button id="sound" aria-pressed="false">♪ Sound off</button>
+ </nav>
+</header>
+<main class="g6-main">
+ <div class="g6-heading">
+ <small>CHAPTER 04 / 04 · THE GRADUATION</small>
+ <h1>Graduated Somehow</h1><em>Graduation Hall</em>
+ </div>
+ <div class="g6-book" aria-label="Graduation Hall pop-up scene">
+
+  <div class="g6-scenery"></div>
+
+ </div>
+ <footer class="g6-footer">
+  <section><small id="kicker">NAI LONG’S STORY</small>
+  <p id="story" aria-live="polite">One day. Two academic challenges. Questionable qualifications. And somehow, a graduation.</p></section>
+  <div class="g6-cta"><div id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="g6-go" id="next" disabled>Put on the cap →</button></div>
+ </footer>
+</main>
+<section class="g6-final" hidden>
+ <h1 tabindex="-1" id="result-title">Graduation Hall</h1>
+ <div class="g6-switch"><button id="read-archive">My Student Archive</button><button id="read-report">Report</button></div>
+ <div class="g6-pages">
+ <canvas id="archive" role="img"></canvas><canvas id="record" role="img"></canvas>
+ </div>
+ <div class="g6-actions">
+ <button id="save" class="g6-go">Save My Certificate</button>
+ <button id="share">Share My Result</button>
+ <button id="again">Start Another Adventure</button>
+ </div>
+ <div role="status" id="status"></div>
+</section>
+<script src="src/member06/campus-map.js"></script>
+<script type="module" src="src/member06/graduation-preview.js"></script>
+</body></html>
